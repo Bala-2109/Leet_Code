@@ -1,18 +1,12 @@
 class Solution {
     public int missingNumber(int[] nums) {
-        HashSet<Integer> hset=new HashSet<>();
+        int n=nums.length;
+        int s1=(n*(n+1))/2;
+        int s2=0;
         for(int num:nums)
         {
-            hset.add(num);
+            s2+=num;
         }
-        for(int i=0;i<nums.length;i++)
-        {
-            if(!hset.contains(i))
-            {
-                return i;
-            }
-        }
-        Arrays.sort(nums);
-        return nums[nums.length-1]+1;
+        return s1-s2;
     }
 }
