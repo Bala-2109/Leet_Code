@@ -1,18 +1,18 @@
 class Solution {
     public List<Integer> findDisappearedNumbers(int[] nums) {
-        List<Integer> sol= new ArrayList<>();
-        Set<Integer> set=new HashSet<>();
+        boolean[] visited=new boolean[nums.length+1];
+        List<Integer> result=new ArrayList<>();
         for(int num:nums)
         {
-            set.add(num);
+            visited[num]=true;
         }
-        for(int i=1;i<=nums.length;i++)
+        for(int i=1;i<nums.length+1;i++)
         {
-            if(!set.contains(i))
+            if(!visited[i])
             {
-                sol.add(i);
+                result.add(i);
             }
         }
-        return sol;
-     }
+        return result;
+    }
 }
